@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AeroTech Jobs | Aviation Careers, Vacancies & Ads Portal</title>
+  <style>
+    :root {
+      --sky-dark: #0369a1;
+      --sky-primary: #0284c7;
+      --sky-light: #e0f2fe;
+      --sky-pale: #f0f9ff;
+      --gold-bg: #fffbeb;
+      --gold-border: #fcd34d;
+      --gold-text: #92400e;
+      --white: #ffffff;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --border: #bae6fd;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { background: var(--sky-pale); color: var(--text-dark); line-height: 1.5; }
+
+    header {
+      background: linear-gradient(135deg, var(--sky-dark), var(--sky-primary));
+      color: var(--white);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .container { max-width: 1140px; margin: 1.5rem auto; padding: 0 1rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 0.5rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; margin-top: 1rem; }
+
+    .panel, .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.06);
+    }
+
+    .ad-card {
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      box-shadow: 0 3px 10px rgba(146, 64, 14, 0.06);
+    }
+
+    h2, h3 { color: var(--sky-dark); margin-bottom: 0.5rem; }
+    .ad-card h3, .ad-card strong { color: var(--gold-text); }
+    .muted { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem; }
+
+    .form-group { margin-bottom: 0.85rem; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.25rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background: var(--white);
+    }
+
+    .btn {
+      padding: 0.6rem 1rem;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .btn-primary { background: var(--sky-primary); color: var(--white); }
+    .btn-secondary { background: var(--sky-light); color: var(--sky-dark); }
+    .btn-ad { background: #d97706; color: var(--white); }
+    .btn-logout { background: #fee2e2; color: #991b1b; }
+
+    .badge {
+      display: inline-block;
+      background: var(--sky-light);
+      color: var(--sky-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin-top: 0.45rem;
+    }
+
+    .ad-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: var(--gold-text);
+      border: 1px solid var(--gold-border);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin-bottom: 0.4rem;
+    }
+
+    .msg { margin-top: 0.6rem; font-size: 0.88rem; font-weight: 600; color: var(--sky-dark); }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div><strong>✈ AeroTech Jobs</strong> — Cloud Login, Vacancies, Ads & Technician CVs</div>
+    <div id="authStatusBar">Not logged in</div>
+  </header>
+
+  <main class="container">
+    <!-- LOGIN / SIGNUP PANEL -->
+    <section class="panel" id="authPanel">
+      <h2>Account Login / Sign Up</h2>
+      <p class="muted">Sign in or create an account with your email and password to post vacancies, showcase ads/promotions, or submit technician CVs.</p>
+      <div class="grid-3">
+        <div class="form-group">
+          <label for="accountRole">Account Type</label>
+          <select id="accountRole">
+            <option value="Technician">Technician / Job Seeker</option>
+            <option value="Company">Hiring Company / MRO</option>
+            <option value="Advertiser">Advertiser / Training & Brand</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="authEmail">Email Address *</label>
+          <input type="email" id="authEmail" placeholder="name@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="authPassword">Password (min 6 characters) *</label>
+          <input type="password" id="authPassword" placeholder="Enter password" required />
+        </div>
+      </div>
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <button class="btn btn-primary" id="loginBtn" type="button">Login</button>
+        <button class="btn btn-secondary" id="signupBtn" type="button">Create New Account</button>
+        <button class="btn btn-logout" id="logoutBtn" type="button" style="display: none;">Logout</button>
+      </div>
+      <div class="msg" id="authMsg"></div>
+    </section>
+
+    <!-- FORMS FOR VACANCIES, ADS & TECHNICIAN CVS -->
+    <section class="grid-2">
+      <!-- COMPANY JOB VACANCY FORM -->
+      <div class="panel">
+        <h3>Post Company Job Vacancy</h3>
+        <p class="muted">Publish
+          
